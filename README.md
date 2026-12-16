@@ -84,12 +84,3 @@ python3 register_producer.py --list
 # Gửi lại một thông báo cũ theo mã
 python3 register_producer.py --resend <notification_id>
 ```
-
----
-
-## Gợi ý các kịch bản kiểm thử để trả lời câu hỏi trên lớp
-
-1. **Tắt một consumer (vd `tuition_service.py`), gửi đăng ký môn, rồi bật lại**: Nhờ queue durable và binding sẵn có, message vẫn nằm chờ trong `tuition_queue` và được xử lý ngay khi bật lại.
-2. **Restart RabbitMQ khi đang có message chưa đọc**: Nhờ `queue durable=True` và `message persistent (delivery_mode=2)`, message không bị mất sau khi RabbitMQ khởi động lại.
-3. **Tắt consumer giữa chừng khi đang xử lý (`--delay 5`)**: Nhờ `auto_ack=False` (manual ack), RabbitMQ không xóa message khi chưa nhận được `basic_ack`, nên message được giao lại cho consumer khi chạy lại.
-4. **Dùng chức năng "Gửi lại thông báo cũ" trên `register_producer.py`**: Kiểm tra xem các consumer phản ứng thế nào khi nhận lại cùng một `notification_id` (mặc định bỏ qua trùng; chạy với `--allow-duplicate` nếu muốn quan sát tác động khi không kiểm tra trùng).
